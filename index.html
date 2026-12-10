@@ -1,1 +1,1275 @@
-123123
+
+
+HTML 图标
+index
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Una Chen | 個人履歷與專案入口網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3ECE2;
+      --text-primary: #3D352E;
+      --text-secondary: #756A61;
+      --accent-terracotta: #C87D65;
+      --accent-terracotta-light: #F6E6E0;
+      --accent-sage: #7A8B76;
+      --accent-sage-light: #E8EDE7;
+      --accent-ochre: #D4A359;
+      --border-subtle: #EAE1D6;
+      --shadow-soft: 0 10px 30px -10px rgba(61, 53, 46, 0.08);
+      --shadow-hover: 0 16px 36px -12px rgba(61, 53, 46, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Decorative subtle background blobs */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 420px;
+      height: 420px;
+      background: #F2DFD3;
+      top: -120px;
+      right: -80px;
+    }
+
+    body::after {
+      width: 380px;
+      height: 380px;
+      background: #E2EAE0;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero Section */
+    header {
+      padding: 64px 0 36px;
+      text-align: center;
+    }
+
+    .badge-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-soft);
+      color: var(--accent-terracotta);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent-terracotta);
+      border-radius: 50%;
+    }
+
+    h1.hero-name {
+      font-family: 'Playfair Display', 'Noto Sans TC', serif;
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto 22px;
+      font-weight: 400;
+    }
+
+    .quote-box {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .quote-author {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .hash-tag {
+      font-size: 0.85rem;
+      color: var(--accent-sage);
+      background-color: var(--accent-sage-light);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrapper {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      margin-bottom: 36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-soft);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(200, 125, 101, 0.3);
+    }
+
+    /* Tab Panels */
+    main {
+      flex: 1;
+      padding-bottom: 64px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.4s ease forwards;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cards & Layouts */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background-color: var(--accent-terracotta);
+      border-radius: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    /* About & Bio Styling */
+    .intro-lead {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      line-height: 1.85;
+    }
+
+    .bio-block {
+      margin-bottom: 22px;
+    }
+
+    .bio-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio-block h3 {
+      font-size: 1.05rem;
+      color: var(--accent-terracotta);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .bio-block p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .info-item {
+      background: var(--bg-cream);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Timeline (Experience) */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background-color: var(--border-subtle);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 3px solid var(--accent-terracotta);
+    }
+
+    .timeline-item.current .timeline-dot {
+      background-color: var(--accent-terracotta);
+      box-shadow: 0 0 0 4px var(--accent-terracotta-light);
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .exp-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-terracotta);
+      background: var(--accent-terracotta-light);
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .exp-company {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .exp-category {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-sage);
+      margin: 12px 0 6px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      margin-bottom: 14px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .exp-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-terracotta);
+      font-weight: bold;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .skill-pill {
+      font-size: 0.8rem;
+      background: var(--bg-soft);
+      color: var(--text-primary);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+    }
+
+    /* Skills Cards */
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-terracotta-light);
+      color: var(--accent-terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .skill-card:nth-child(2) .skill-icon {
+      background: var(--accent-sage-light);
+      color: var(--accent-sage);
+    }
+
+    .skill-card:nth-child(3) .skill-icon {
+      background: #F6EEDB;
+      color: var(--accent-ochre);
+    }
+
+    .skill-card:nth-child(4) .skill-icon {
+      background: #EAE6F2;
+      color: #7D6B91;
+    }
+
+    .skill-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .skill-detail-list {
+      list-style: none;
+    }
+
+    .skill-detail-list li {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .skill-detail-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent-terracotta);
+      font-weight: bold;
+    }
+
+    /* Portfolio / Projects */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-sage);
+      background: var(--accent-sage-light);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .project-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .project-period {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-terracotta);
+      text-decoration: none;
+      margin-top: auto;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Education & Certs */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .edu-item:first-child {
+      padding-top: 0;
+    }
+
+    .edu-school {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .edu-dept {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .cert-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .cert-cat {
+      font-size: 0.78rem;
+      color: var(--accent-terracotta);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .cert-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .cert-org {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Contact & Preferences */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .contact-icon {
+      font-size: 1.4rem;
+      background: var(--bg-card);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .contact-card a {
+      color: var(--accent-terracotta);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 44px 0 24px;
+      }
+      .card {
+        padding: 22px;
+      }
+      .tab-nav {
+        border-radius: var(--radius-lg);
+        padding: 6px;
+      }
+      .tab-btn {
+        padding: 8px 14px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="container">
+    <div class="badge-role">
+      <span class="badge-dot"></span>
+      營運稽核 · 流程改善 · 數據分析
+    </div>
+    <h1 class="hero-name">Una Chen</h1>
+    <p class="hero-subtitle">
+      具有同理心與責任心的專案與數據實踐者，擅長以條理化的流程改善與視覺化分析，為團隊創造清晰、穩健的運作價值。
+    </p>
+
+    <div class="quote-box">
+      <div class="quote-text">“Don't count the days, make the days count.”</div>
+      <div class="quote-author">— Muhammad Ali</div>
+    </div>
+
+    <div class="tags-row">
+      <span class="hash-tag">#自律負責</span>
+      <span class="hash-tag">#尊重配合</span>
+      <span class="hash-tag">#關係維護</span>
+      <span class="hash-tag">#問題解決</span>
+      <span class="hash-tag">#獨立作業</span>
+    </div>
+  </header>
+
+  <div class="nav-wrapper container">
+    <nav class="tab-nav" role="tablist" aria-label="個人履歷分頁導覽">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="about">關於 Una</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="experience">工作經歷</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="skills">專業技能</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="projects">專案與作品</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="education">學歷與證照</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="contact">求職與聯絡</button>
+    </nav>
+  </div>
+
+  <main class="container">
+
+    <!-- Tab 1: 關於 Una -->
+    <section id="tab-about" class="tab-panel active" role="tabpanel">
+      <div class="card">
+        <h2 class="section-title">個人簡介</h2>
+        <p class="intro-lead">
+          您好，我是 <strong>Una</strong>！本人賦有同理心、責任心的特質，於平時面對工作任務時一絲不苟，具備專案管理、規劃改善及內外部關係維護經驗。擅於運用 Office、Power BI、SPSS、AutoCAD 等工具執行作業，並持有甲種職業安全衛生業務主管證照。深信細節與條理是成功的基石，期待有機會為團隊帶來高效且穩定的助力！
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">基本概況</h2>
+        <ul class="info-list">
+          <li class="info-item">
+            <div class="info-label">姓名 / 英文名</div>
+            <div class="info-value">Una（Una Chen）</div>
+          </li>
+          <li class="info-item">
+            <div class="info-label">就業狀態</div>
+            <div class="info-value">在職中（累積 2~3 年工作經歷）</div>
+          </li>
+          <li class="info-item">
+            <div class="info-label">居住地</div>
+            <div class="info-value">高雄市三民區</div>
+          </li>
+          <li class="info-item">
+            <div class="info-label">語言能力</div>
+            <div class="info-value">中文（精通）、英文（略懂）、台語（略懂）</div>
+          </li>
+          <li class="info-item">
+            <div class="info-label">駕駛執照與交通</div>
+            <div class="info-value">普通重型機車駕照、普通小型車駕照</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">成長歷程與自傳</h2>
+        <div class="bio-block">
+          <h3>關於我｜細膩、條理與主動解決問題</h3>
+          <p>
+            我是 Una，一位具有同理心、責任心、熱於助人且善於專案管理、改善規劃及關係維護的求職者。學習是我成長的動力，我願意透過習得新知能應對工作上的變化與挑戰，即使面臨困難與挫折也會積極尋找解決方案。在團隊合作中，我擅於傾聽他人需求並提供有效支持，確保按時交付高品質成果。
+          </p>
+        </div>
+        <div class="bio-block">
+          <h3>求學歷程｜跨領域實務與研究基礎</h3>
+          <p>
+            大學就讀醫務管理學系期間，曾於醫院急診室、病歷室與健檢中心實習，培養高壓環境下的冷靜思考與文書彙整能力，並獨立設計門診表專案成果海報。研究所攻讀數位學習設計與管理學系，擔任「情感設計研究與互動介面設計」課程教學助理及國科會計畫研究助理，負責訪談、活動規劃與質性研究，奠定獨立思考與專案管理基礎。
+          </p>
+        </div>
+        <div class="bio-block">
+          <h3>職涯累積｜從數據分析、專案管考到供應鏈協調</h3>
+          <p>
+            在校務研究助理期間，無師自通獨立開發 Power BI 儀表板並持續優化介面；在環保顧問公司擔任計畫經理期間，負責專案進度管考（達成率 100%）、內部資料稽核（0 失誤）、10 位同仁考勤與人力調配，以及計畫經費與財產盤點；在半導體製造業擔任物料管理師期間，強化了供應鏈控管與跨部門協調能力；目前於醫療檢驗領域擔任統計分析人員，持續透過標準化流程與數據工具提升組織效能。
+          </p>
+        </div>
+        <div class="bio-block">
+          <h3>未來展望</h3>
+          <p>
+            <strong>短期目標：</strong>取得營運稽核／流程改善相關職務之面試與合作機會。<br>
+            <strong>中期目標：</strong>加速融入團隊業務，運用流程優化與數據分析專長創造實質效益。<br>
+            <strong>長期目標：</strong>深化跨領域實務經驗，成為組織中不可或缺的營運管理與改善核心人才。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 工作經歷 -->
+    <section id="tab-experience" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="section-title">工作經歷時間軸（總年資 2~3 年）</h2>
+        <div class="timeline">
+
+          <!-- Job 1 -->
+          <div class="timeline-item current">
+            <div class="timeline-dot"></div>
+            <div class="exp-header">
+              <div class="exp-role">統計分析人員 / 行政人員</div>
+              <div class="exp-date">2025/9 ~ 仍在職</div>
+            </div>
+            <div class="exp-company">醫療檢驗相關機構（公司名暫不公開）</div>
+            
+            <div class="exp-category">【統計分析】</div>
+            <ul class="exp-bullets">
+              <li>運用 Power BI 建置分析儀表板及報告圖表，提供主管即時且精準的決策依據。</li>
+            </ul>
+
+            <div class="exp-category">【行政庶務與流程改善】</div>
+            <ul class="exp-bullets">
+              <li>彙整送檢個案資料，嚴格把關資料正確性。</li>
+              <li>建立收、送檢標準化流程並持續優化資料收集機制，有效降低人為誤差，提升整體作業效率。</li>
+              <li>負責製作、寄發報告及歸檔，確保圖表零錯誤，提升報告可信度。</li>
+              <li>主動追蹤、管理物流進度及包裹寄發，提出新寄件方案成功減少 <strong>70% 運費成本</strong>。</li>
+              <li>負責單位事務專案，與跨部門團隊協作溝通，確保專案如期、如質、如預算完成。</li>
+            </ul>
+
+            <div class="skill-pills">
+              <span class="skill-pill">#Power BI</span>
+              <span class="skill-pill">#Excel</span>
+              <span class="skill-pill">#流程標準化</span>
+              <span class="skill-pill">#成本優化</span>
+            </div>
+          </div>
+
+          <!-- Job 2 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="exp-header">
+              <div class="exp-role">物管 / 資材管理師</div>
+              <div class="exp-date">2025/5 ~ 2025/7（3個月）</div>
+            </div>
+            <div class="exp-company">電子科技股份有限公司（半導體製造業）</div>
+
+            <div class="exp-category">【物料管理】</div>
+            <ul class="exp-bullets">
+              <li>管控上百種間材、Ink 及 Heatsink 物料備料情形，確保庫存維持安全水位，達成 <strong>0 呆料、0 缺料</strong>。</li>
+              <li>執行 NG 展延申請／提列報廢、新編／變更物料追蹤，密切串聯內外部單位完成作業。</li>
+              <li>每日／週報表彙整提供客戶需求參考，並積極跟催急料入料與各站進度。</li>
+              <li>操作 SAP、WMS、BOM 系統及維護 Power BI 資料庫，執行跨部門物料協調程序。</li>
+            </ul>
+
+            <div class="exp-category">【供應商管理】</div>
+            <ul class="exp-bullets">
+              <li>定期 Call 貨並追蹤交期維護，確保準時入料以避免產線斷料風險。</li>
+              <li>操作 EHub 系統管理，並執行供應商定期評比作業。</li>
+            </ul>
+
+            <div class="skill-pills">
+              <span class="skill-pill">#SAP</span>
+              <span class="skill-pill">#WMS / BOM</span>
+              <span class="skill-pill">#Power BI</span>
+              <span class="skill-pill">#供應鏈協調</span>
+            </div>
+          </div>
+
+          <!-- Job 3 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="exp-header">
+              <div class="exp-role">計畫經理（環境工程專案管理）</div>
+              <div class="exp-date">2024/6 ~ 2025/4（11個月）</div>
+            </div>
+            <div class="exp-company">環保顧問公司 ｜ 管理人數：9~12 人</div>
+
+            <div class="exp-category">【專案管考與稽核】</div>
+            <ul class="exp-bullets">
+              <li>精準掌控專案進度與成果撰寫，落實每月專案進度 <strong>達成率 100%</strong>。</li>
+              <li>負責內部資料稽核與作業流程監控，確保符合規範並執行缺失回報，有效達成 <strong>0 失誤</strong>。</li>
+              <li>彙整資料庫與各式清冊、編修報告書並製作視覺化簡報成果，提升文件專業度。</li>
+              <li>負責 3 件標案資料整理與檢核以符合投標規範；製作 5 份宣導圖卡傳遞正確資訊。</li>
+              <li>負責內外部單位接洽，維護穩固合作關係。</li>
+            </ul>
+
+            <div class="exp-category">【人力與經費管控】</div>
+            <ul class="exp-bullets">
+              <li>負責計畫中 10 位同仁的考勤與工作項目分配，確保人力資源有效運用。</li>
+              <li>負責請購、登帳及財產盤點，確保計畫經費與財產使用具備高度透明與合理性。</li>
+            </ul>
+
+            <div class="skill-pills">
+              <span class="skill-pill">#內部稽核</span>
+              <span class="skill-pill">#人力規劃控管</span>
+              <span class="skill-pill">#標案彙整</span>
+              <span class="skill-pill">#經費與財產管控</span>
+            </div>
+          </div>
+
+          <!-- Job 4 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="exp-header">
+              <div class="exp-role">校務研究組員（研究助理）</div>
+              <div class="exp-date">2023/9 ~ 2024/3（7個月）</div>
+            </div>
+            <div class="exp-company">文藻學校財團法人文藻外語大學（大專校院教育事業）</div>
+
+            <div class="exp-category">【校務研究與數據分析】</div>
+            <ul class="exp-bullets">
+              <li>擔任量化研究負責人，主導 40% 年度計畫研究報告並執行 7 項校務議題分析，提供實證改善建議。</li>
+              <li>獨立製作 2 項校務研究議題之 Power BI 儀表板，優化視覺化介面與使用者導覽體驗。</li>
+              <li>研製研究議題問卷初稿，並提供行政單位問卷設計原則與應用建議。</li>
+            </ul>
+
+            <div class="exp-category">【行政與流程優化】</div>
+            <ul class="exp-bullets">
+              <li>負責公文簽辦、單位網頁資訊公告與呈現方式優化。</li>
+              <li>規劃管理共享行事曆、繪製易理解之作業流程圖並優化校務申請流程。</li>
+              <li>執行校務研究年度經費編列及個資盤點作業。</li>
+            </ul>
+
+            <div class="skill-pills">
+              <span class="skill-pill">#SPSS</span>
+              <span class="skill-pill">#Power BI</span>
+              <span class="skill-pill">#問卷設計</span>
+              <span class="skill-pill">#流程圖優化</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 專業技能 -->
+    <section id="tab-skills" class="tab-panel" role="tabpanel">
+      <div class="grid-2">
+        <div class="skill-card">
+          <div class="skill-icon">📊</div>
+          <h3>數據分析與視覺化</h3>
+          <ul class="skill-detail-list">
+            <li><strong>Power BI：</strong>資料清理轉換、建置互動式議題儀表板與決策圖表。</li>
+            <li><strong>SPSS：</strong>描述性統計、ANOVA、卡方檢定、Wilcoxon 等量化統計分析。</li>
+            <li><strong>Excel：</strong>資料庫彙整、交叉分析、函數應用與自動化報表產製（具備 TQC 認證）。</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <h3>網頁設計與視覺工具</h3>
+          <ul class="skill-detail-list">
+            <li><strong>Draw.io：</strong>繪製清晰易懂之標準作業流程圖（SOP）。</li>
+            <li><strong>Figma & Wix：</strong>網站與 APP 原型設計、形象網頁架設與資訊排版維護。</li>
+            <li><strong>Canva & AutoCAD：</strong>LOGO、商用簡報、宣導圖卡設計，以及平面配置圖繪製。</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🗂️</div>
+          <h3>文書與專案管理</h3>
+          <ul class="skill-detail-list">
+            <li><strong>專案協作工具：</strong>Zenkit、Google 行事曆進行專案時程與人力調配管控。</li>
+            <li><strong>文書與簡報：</strong>Word（會議記錄、計畫書、自評表）、PowerPoint（商用／學術簡報美編）。</li>
+            <li><strong>營運稽核實務：</strong>SOP 建立、內部資料稽核、標案檢核、請購登帳與財產盤點。</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🛡️</div>
+          <h3>職業安全與環保衛生</h3>
+          <ul class="skill-detail-list">
+            <li><strong>專業資格：</strong>持有甲種職業安全衛生業務主管證照。</li>
+            <li><strong>法規與防護：</strong>熟悉勞工安全相關法規、工作安全衛生防護與專案現場巡檢管理。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 專案與作品 -->
+    <section id="tab-projects" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="section-title">精選專案成就與視覺化作品集</h2>
+        <div class="grid-2">
+
+          <!-- Project 1 -->
+          <div class="project-card">
+            <div>
+              <span class="project-tag">Power BI 數據視覺化</span>
+              <h3 class="project-title">台灣猴痘確診情形 ＆ 歷年學生人數概況儀表板</h3>
+              <div class="project-period">2023/9 ~ 2024/2</div>
+              <p class="project-desc">
+                運用 Power BI 整合多維度統計資料，設計具備年齡層分布、縣市地理熱點、學制篩選與趨勢折線圖的互動式儀表板，協助決策者快速掌握核心指標。
+              </p>
+            </div>
+            <span class="project-link" style="color: var(--accent-sage);">✓ 具備動態篩選與地理分佈視覺化</span>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card">
+            <div>
+              <span class="project-tag">空間規劃與體驗設計</span>
+              <h3 class="project-title">「躲貓貓」Station Cat 主題空間規劃</h3>
+              <div class="project-period">2024/5 ~ 2024/12</div>
+              <p class="project-desc">
+                以 Station Cat 為主題打造專屬互動場域，規劃站貓（六月、虎仔與小黑）放風動線與固定打卡亮點，成功吸引外縣市旅客特意造訪並加深車站品牌印象。
+              </p>
+            </div>
+            <span class="project-link" style="color: var(--accent-sage);">✓ 結合動線規劃與品牌行銷</span>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card">
+            <div>
+              <span class="project-tag">數位學習認證專案</span>
+              <h3 class="project-title">教育部數位學習課程認證（首次撰寫即審核通過）</h3>
+              <div class="project-period">2023/2 ~ 2023/8</div>
+              <p class="project-desc">
+                負責國立嘉義大學「互動介面設計」（112年度第二梯次）及「情感設計研究」（113年度第一梯次）課程認證自評表撰寫，精準管控 5 項規範共 20 個指標達成度，首次送審即順利通過。
+              </p>
+            </div>
+            <span class="project-link" style="color: var(--accent-sage);">✓ 連續兩梯次成功通過認證</span>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project-card">
+            <div>
+              <span class="project-tag">網頁設計與個人作品集</span>
+              <h3 class="project-title">Una 個人專案視覺化作品集網站</h3>
+              <div class="project-period">2023 ~ 2025</div>
+              <p class="project-desc">
+                運用 Wix 進行網頁視覺與資訊架構設計，完整收錄 2023-2025 年間之專案心路歷程、視覺化圖表與設計作品。
+              </p>
+            </div>
+            <a class="project-link" href="https://a0975218831.wixsite.com/zhi-jun" target="_blank" rel="noopener noreferrer">
+              前往查看 Wix 作品集 ↗
+            </a>
+          </div>
+
+          <!-- Project 5 -->
+          <div class="project-card">
+            <div>
+              <span class="project-tag">國科會計畫成果展</span>
+              <h3 class="project-title">天地人合一，大嘉共營美好新故里——親師生食育紮根成果展</h3>
+              <div class="project-period">2023/4 ｜ 布袋好美國小</div>
+              <p class="project-desc">
+                於國科會「人文創新與社會實踐計畫」成果展中，負責方案七研究資料收集、跨單位接洽與成果展籌辦，並獨立製作與展示方案成果影片。
+              </p>
+            </div>
+            <span class="project-link" style="color: var(--accent-sage);">✓ 活動統籌與成果影片獨立製作</span>
+          </div>
+
+          <!-- Project 6 -->
+          <div class="project-card">
+            <div>
+              <span class="project-tag">學術研討會發表 ＆ 商用提案</span>
+              <h3 class="project-title">數位學習行為研討會論文發表 ＆ 商用簡報設計</h3>
+              <div class="project-period">2021 ~ 2022</div>
+              <p class="project-desc">
+                於「2022 自主學習節暨數位學習行為分析研討會」發表互動教學策略探究論文；並曾主導商用提案簡報設計，精準轉譯客戶需求，協助合作公司成功取得商業標案。
+              </p>
+            </div>
+            <span class="project-link" style="color: var(--accent-sage);">✓ 獲頒論文發表證明書</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: 學歷與證照 -->
+    <section id="tab-education" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="section-title">學歷背景</h2>
+        <div class="edu-item">
+          <div>
+            <div class="edu-school">國立嘉義大學</div>
+            <div class="edu-dept">數位學習設計與管理學系 ｜ 碩士畢業</div>
+          </div>
+          <div class="exp-date">2021/9 ~ 2023/8</div>
+        </div>
+        <div class="edu-item">
+          <div>
+            <div class="edu-school">私立義守大學</div>
+            <div class="edu-dept">醫務管理學系 ｜ 大學畢業</div>
+          </div>
+          <div class="exp-date">2017/9 ~ 2021/6</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">專業資格認證與進修</h2>
+        <div class="cert-grid">
+          <div class="cert-box">
+            <div class="cert-cat">製造與安全管理證照</div>
+            <div class="cert-name">甲種職業安全衛生業務主管</div>
+            <div class="cert-org">勞動部勞動力發展署技能檢定中心</div>
+          </div>
+          <div class="cert-box">
+            <div class="cert-cat">平面 / 工程繪圖認證</div>
+            <div class="cert-name">AutoCAD 國際認證</div>
+            <div class="cert-org">Autodesk</div>
+          </div>
+          <div class="cert-box">
+            <div class="cert-cat">辦公軟體專業認證</div>
+            <div class="cert-name">TQC-OA - Excel</div>
+            <div class="cert-org">財團法人中華民國電腦技能基金會</div>
+          </div>
+          <div class="cert-box">
+            <div class="cert-cat">企劃相關證照</div>
+            <div class="cert-name">TBSA 商務企劃能力初級檢定</div>
+            <div class="cert-org">台灣商務策劃協會</div>
+          </div>
+          <div class="cert-box">
+            <div class="cert-cat">醫務資訊相關證照</div>
+            <div class="cert-name">醫學資訊管理師</div>
+            <div class="cert-org">台灣醫學資訊學會</div>
+          </div>
+          <div class="cert-box">
+            <div class="cert-cat">持續進修（2025/09 完成）</div>
+            <div class="cert-name">數據分析師學習營實戰課程</div>
+            <div class="cert-org">104 學習精靈</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 6: 求職與聯絡 -->
+    <section id="tab-contact" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2 class="section-title">期望求職條件</h2>
+        <ul class="info-list">
+          <li class="info-item">
+            <div class="info-label">希望職稱</div>
+            <div class="info-value">營運稽核 / 流程改善專員</div>
+          </li>
+          <li class="info-item">
+            <div class="info-label">希望職類</div>
+            <div class="info-value">稽核人員、經營管理專員</div>
+          </li>
+          <li class="info-item">
+            <div class="info-label">工作性質與時段</div>
+            <div class="info-value">全職工作 ｜ 日班</div>
+          </li>
+          <li class="info-item">
+            <div class="info-label">希望地點</div>
+            <div class="info-value">高雄市（對遠端工作亦有意願）</div>
+          </li>
+          <li class="info-item">
+            <div class="info-label">可上班日</div>
+            <div class="info-value">錄取後一個月可上班</div>
+          </li>
+          <li class="info-item">
+            <div class="info-label">希望待遇</div>
+            <div class="info-value">面議</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">聯絡方式</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+          感謝您撥冗瀏覽 Una 的個人履歷與作品介紹，歡迎透過以下方式與我聯繫洽談合作或面試機會：
+        </p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="info-label">電子信箱 E-mail</div>
+              <div class="info-value">
+                <a href="mailto:judy3109231@yahoo.com.tw">judy3109231@yahoo.com.tw</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">📱</div>
+            <div>
+              <div class="info-label">聯絡手機</div>
+              <div class="info-value">
+                <a href="tel:0978298598">0978-298-598</a>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
+                方便聯絡時段：08:00–08:30、17:30 後
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="info-label">所在地區</div>
+              <div class="info-value">高雄市三民區</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Una Chen. Designed with warmth & clarity for GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function activateTab(tabId) {
+      tabBtns.forEach(btn => {
+        const isMatch = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+
+      tabPanels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === `tab-${tabId}`);
+      });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.dataset.tab;
+        activateTab(targetTab);
+        // Smooth scroll slightly if user scrolled deep down
+        const navTop = document.querySelector('.nav-wrapper').offsetTop;
+        if (window.scrollY > navTop) {
+          window.scrollTo({ top: navTop - 16, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+解釋
